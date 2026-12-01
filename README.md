@@ -162,3 +162,22 @@ ______________________________________________________________________
 - Jake's Resume: [MIT License](https://opensource.org/licenses/MIT) (original by Jake Gutierrez, based on [sb2nov/resume](https://github.com/sb2nov/resume))
 - Deedy Resume: [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) (original by Debarghya Das)
 
+
+
+## High Availability
+
+### Deployment Topology
+- Minimum 3 app instances across 2 zones
+- Load balancer health-checks every 10s
+- Rolling deploys: max 1 instance down at a time
+
+### Database HA
+- Primary + 2 read replicas
+- Automatic failover (< 30s) via Patroni
+- Read queries routed to replicas
+
+### Recovery Time Objective
+- RTO: < 5 minutes (app)
+- RPO: < 1 second (WAL streaming)
+
+We perform quarterly DR exercises.
